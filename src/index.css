@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #14171a;
+  --color-card: #1d2227;
+  --color-sky: #a8d5e5;
+  --color-sage: #b4dec8;
+  --color-silver: #c8d0d8;
+  --color-cream: #f0f4f8;
+  --color-muted: #9aa6b2;
+  --color-ink: #14171a;
+  --color-spotify: #1db954;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-hand: Caveat, "Segoe Script", cursive;
+  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-night);
+  color: var(--color-cream);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-in {
+  animation: page-in 250ms ease-out;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.pop-in {
+  animation: pop-in 200ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-in,
+  .pop-in {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff;
+  }
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .letter-card {
+    box-shadow: none !important;
+    border: none !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+  }
+}

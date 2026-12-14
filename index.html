@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f5f2" />
+    <meta
+      name="description"
+      content="A Christmas gift for Kimi."
+    />
+    <title>Merry Christmas, Kimi!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --night: #f0f4f3;
+        --card: #ffffff;
+        --sky: #a8d5e5;
+        --sage: #b4dec8;
+        --silver: #c8d0d8;
+        --cream: #27343a;
+        --muted: #687780;
+        --ink: #202c32;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--night);
+        color: var(--cream);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; min-width: 320px; min-height: 100vh; background: radial-gradient(ellipse at 50% -18%, #deedf0 0, transparent 48%), var(--night); }
+      button, textarea { font: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      button { color: inherit; }
+      a { color: inherit; }
+      :focus-visible { outline: 2px solid var(--sky); outline-offset: 4px; }
+      [hidden] { display: none !important; }
+
+      .site-header { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgb(87 106 115 / 18%); background: rgb(255 255 255 / 88%); backdrop-filter: blur(16px); }
+      .nav-wrap { width: min(1120px, calc(100% - 40px)); min-height: 66px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+      .brand { border: 0; background: none; padding: 8px 0; font: 600 1rem system-ui, -apple-system, "Segoe UI", sans-serif; cursor: pointer; white-space: nowrap; }
+      .brand:hover, .nav-link:hover { color: var(--sage); }
+      .nav-links { display: flex; align-items: center; gap: 3px; }
+      .nav-link { border: 0; border-radius: 999px; padding: 9px 12px; background: transparent; color: var(--cream); font-size: .88rem; cursor: pointer; transition: color .2s, background .2s; }
+      .nav-link[aria-current="page"] { color: #426d7b; box-shadow: inset 0 -2px 0 var(--sky); border-radius: 0; }
+      .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid rgb(87 106 115 / 30%); border-radius: 50%; background: transparent; font-size: 1.2rem; cursor: pointer; }
+      .mobile-links { display: none; border-top: 1px solid rgb(87 106 115 / 18%); padding: 8px 20px 14px; background: white; }
+      .mobile-links .nav-link { display: block; width: 100%; padding: 12px; text-align: left; }
+      main { position: relative; z-index: 2; }
+      .view { min-height: calc(100vh - 66px); animation: arrive .28s ease-out both; }
+      .page-wrap { width: min(calc(100% - 40px), 1000px); margin-inline: auto; padding: 58px 0 64px; }
+      .narrow { max-width: 760px; }
+      h1, h2, h3 { font-family: inherit; }
+      .page-title { margin: 0; color: var(--cream); font-size: clamp(2.25rem, 6vw, 3.8rem); line-height: 1.13; font-weight: 600; }
+      .page-subtitle { max-width: 620px; margin: 16px auto 0; color: var(--muted); font-size: clamp(1rem, 2.5vw, 1.16rem); line-height: 1.7; }
+      .page-heading { text-align: center; }
+      .btn { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 25px; border: 0; border-radius: 999px; background: var(--sky); color: var(--ink); font-weight: 700; text-decoration: none; cursor: pointer; box-shadow: 0 8px 24px rgb(0 0 0 / 28%); transition: transform .2s, background .2s, box-shadow .2s; }
+      .btn:hover:not(:disabled) { transform: translateY(-2px); background: var(--sage); box-shadow: 0 10px 28px rgb(0 0 0 / 38%); }
+      .btn:disabled { cursor: not-allowed; opacity: .7; box-shadow: none; }
+      .next-wrap { display: flex; justify-content: center; margin-top: 54px; }
+      .home-view { position: relative; display: grid; min-height: calc(100vh - 66px); place-items: center; overflow: hidden; padding: 54px 20px; text-align: center; background: radial-gradient(ellipse at 50% 50%, rgb(168 213 229 / 7%), transparent 58%); }
+      .hero-card { position: relative; width: min(820px, 100%); padding: clamp(32px, 7vw, 76px); border: 1px solid rgb(87 106 115 / 18%); border-radius: 28px; background: rgb(255 255 255 / 85%); box-shadow: 0 28px 90px rgb(41 58 66 / 12%), inset 0 1px white; }
+      .hero-title { max-width: 18ch; margin: 0 auto; font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.07; text-wrap: balance; }
+      .hero-subtitle { max-width: 570px; margin: 22px auto 0; color: var(--muted); font-size: clamp(1.05rem, 2.7vw, 1.24rem); line-height: 1.75; }
+      .hero-cta { margin-top: 34px; min-height: 54px; padding-inline: 32px; }
+      .photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; align-items: center; margin-top: 46px; }
+      .polaroid { width: 100%; padding: 10px 10px 14px; border: 1px solid rgb(200 208 216 / 72%); border-radius: 5px; background: white; color: var(--ink); box-shadow: 0 14px 28px rgb(41 58 66 / 16%); cursor: zoom-in; transition: transform .25s, box-shadow .25s; }
+      .polaroid:hover { transform: rotate(0) scale(1.035) !important; box-shadow: 0 18px 34px rgb(0 0 0 / 48%); }
+      .polaroid img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: #dce2e7; color: #46505a; }
+      .photo-caption { display: block; padding: 12px 4px 1px; font: 400 .9rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .moodboard-frame { display: block; width: min(100%, 600px); margin: 42px auto 0; padding: 10px; border: 1px solid rgb(200 208 216 / 70%); border-radius: 10px; background: white; box-shadow: 0 18px 46px rgb(41 58 66 / 15%); cursor: zoom-in; }
+      .moodboard-inner { min-height: 380px; aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; border: 1px dashed rgb(119 143 152 / 62%); background: radial-gradient(ellipse at 50% 40%, rgb(168 213 229 / 20%), transparent 65%), #f1f5f5; }
+      .moodboard-inner img { display: block; width: 100%; height: 100%; min-height: 380px; object-fit: contain; }
+      .placeholder-note { padding: 24px; color: var(--muted); text-align: center; line-height: 1.7; }
+      .quiz-form { display: grid; gap: 14px; margin-top: 40px; }
+      .fact-card { padding: 20px; border: 1px solid rgb(120 142 151 / 26%); border-radius: 16px; background: var(--card); box-shadow: 0 8px 22px rgb(41 58 66 / 7%); }
+      .fact-text { margin: 0 0 18px; font-size: 1.05rem; line-height: 1.55; }
+      .fact-options { display: flex; justify-content: flex-end; gap: 10px; }
+      .choice { min-height: 42px; padding: 0 17px; border: 1px solid rgb(200 208 216 / 52%); border-radius: 999px; background: transparent; font-size: .9rem; font-weight: 600; cursor: pointer; transition: background .2s, color .2s, border .2s; }
+      .choice:hover { border-color: var(--sage); color: var(--sage); }
+      .choice[aria-pressed="true"][data-answer="right"] { border-color: var(--sage); background: var(--sage); color: var(--ink); }
+      .choice[aria-pressed="true"][data-answer="wrong"] { border-color: var(--sky); background: var(--sky); color: var(--ink); }
+      .note-label { display: block; margin: 8px 0; color: var(--muted); font-size: .9rem; }
+      .note-input, .fallback-input { display: block; width: 100%; resize: vertical; padding: 13px 15px; border: 1px solid rgb(120 142 151 / 32%); border-radius: 12px; background: var(--card); color: var(--cream); line-height: 1.5; }
+      .note-input::placeholder { color: var(--muted); opacity: .8; }
+      .submit-wrap { display: flex; justify-content: center; margin-top: 8px; }
+      .result-card { margin-top: 30px; padding: clamp(22px, 5vw, 36px); border: 1px solid rgb(120 142 151 / 28%); border-radius: 18px; background: var(--card); box-shadow: 0 12px 32px rgb(41 58 66 / 8%); text-align: center; }
+      .result-score { margin: 0; font-size: clamp(2rem, 5vw, 3rem); }
+      .result-message { color: var(--muted); line-height: 1.6; }
+      .result-list { max-width: 560px; margin: 22px auto; padding: 0; list-style: none; text-align: left; }
+      .result-list li { display: flex; gap: 10px; padding: 7px 0; color: var(--cream); font-size: .94rem; line-height: 1.5; }
+      .copy-feedback { min-height: 1.5em; margin: 12px 0 0; color: var(--sage); font-size: .9rem; }
+      .letter-card { max-width: 680px; margin: 40px auto 0; padding: clamp(25px, 7vw, 58px); border: 1px solid var(--silver); border-radius: 7px; background: #fffdf7; color: var(--ink); box-shadow: 0 24px 60px rgb(41 58 66 / 15%); }
+      .letter-copy { margin: 0 0 1em; font: 400 1rem/1.7 system-ui, -apple-system, "Segoe UI", sans-serif; white-space: pre-line; }
+      .letter-signoff { margin: 22px 0 0; text-align: right; font: 400 1rem system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .playlist-cover { position: relative; width: min(78vw, 320px); aspect-ratio: 1; display: grid; place-items: center; overflow: hidden; margin: 38px auto 0; border: 2px solid var(--silver); border-radius: 18px; background: radial-gradient(circle at center, #e0e9eb 0 7%, #aebcc1 7.5% 10%, #dce5e7 10.5% 11%, #73848a 11.5% 17%, #cad5d8 17.5% 18%, #65767c 18.5% 25%, #bcc9cd 25.5% 26%, #52636a 26.5% 100%); box-shadow: 0 0 0 5px rgb(200 208 216 / 30%), 0 22px 50px rgb(41 58 66 / 18%); }
+      .playlist-cta { margin-top: 32px; background: var(--sage); }
+      .playlist-unavailable { margin-top: 16px; color: var(--muted); font-size: .9rem; }
+      .lightbox { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgb(28 39 44 / 88%); }
+      .lightbox-figure { display: flex; max-width: min(100%, 1100px); max-height: 88vh; flex-direction: column; align-items: center; margin: 0; }
+      .lightbox-image { display: block; max-width: 100%; max-height: 78vh; border: 1px solid rgb(200 208 216 / 55%); border-radius: 8px; object-fit: contain; box-shadow: 0 22px 60px rgb(0 0 0 / 55%); }
+      .lightbox-caption { margin-top: 14px; color: white; font: 400 1rem system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; }
+      .lightbox-control { position: absolute; z-index: 1; display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgb(255 255 255 / 55%); border-radius: 50%; background: rgb(29 34 39 / 85%); color: white; font-size: 1.4rem; cursor: pointer; }
+      .lightbox-control:hover { background: var(--sage); color: var(--ink); }
+      .lightbox-close { top: 18px; right: 18px; }
+      .lightbox-prev { left: 18px; }
+      .lightbox-next { right: 18px; }
+      @media (max-width: 760px) {
+        .nav-wrap { width: calc(100% - 32px); }
+        .nav-links { display: none; }
+        .menu-toggle { display: grid; place-items: center; }
+        .mobile-links[data-open="true"] { display: block; }
+        .page-wrap { width: calc(100% - 32px); padding-top: 42px; }
+        .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+      }
+      @media (max-width: 480px) {
+        .page-wrap { width: calc(100% - 32px); }
+        .photo-grid { grid-template-columns: 1fr; width: min(100%, 360px); margin-inline: auto; }
+        .polaroid { padding: 9px 9px 13px; }
+        .moodboard-inner, .moodboard-inner img { min-height: 320px; }
+        .fact-card { padding: 16px; }
+        .fact-options { justify-content: flex-start; }
+        .lightbox-prev { left: 8px; }
+        .lightbox-next { right: 8px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      }
+      :root {
+        --night: #f5f5f2;
+        --card: #ffffff;
+        --sky: #dcebf0;
+        --sage: #dce9e1;
+        --silver: #d5dcdd;
+        --cream: #252b2e;
+        --muted: #667176;
+        --ink: #252b2e;
+        color-scheme: light;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--night);
+        color: var(--cream);
+      }
+      html, body, button, textarea, h1, h2, h3 { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      body { background: var(--night); color: var(--cream); }
+      .site-header { border-color: #e0e3e1; background: #fff; backdrop-filter: none; }
+      .nav-wrap { width: min(1120px, calc(100% - 40px)); }
+      .brand { font: 600 1rem/1 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--cream); }
+      .brand:hover, .nav-link:hover { color: #53665b; }
+      .nav-link { border-radius: 4px; color: var(--cream); }
+      .nav-link[aria-current="page"] { color: var(--cream); background: #f0f3f1; box-shadow: none; }
+      .menu-toggle { width: auto; height: 40px; padding: 0 12px; border-color: #d5dcdd; border-radius: 4px; font-size: .9rem; }
+      .mobile-links { border-color: #e0e3e1; background: #fff; }
+      .mobile-links .nav-link { border-radius: 4px; }
+      .view { animation: none; }
+      .page-wrap { width: min(calc(100% - 48px), 900px); padding: 48px 0 56px; }
+      .narrow { max-width: 680px; }
+      h1, h2, h3 { font-family: inherit; }
+      .page-title { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.2; font-weight: 600; letter-spacing: -.035em; }
+      .page-subtitle:empty, .hero-subtitle:empty { display: none; }
+      .btn { min-height: 44px; padding: 0 18px; border: 1px solid #cbd4d4; border-radius: 4px; background: var(--sky); box-shadow: none; font-weight: 600; }
+      .btn:hover:not(:disabled) { transform: none; background: var(--sage); box-shadow: none; }
+      .next-wrap { margin-top: 36px; }
+      .home-view { min-height: calc(100vh - 66px); padding: 32px 24px; background: transparent; }
+      .hero-card { width: min(720px, 100%); padding: 36px 24px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+      .hero-title { max-width: none; font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.15; font-weight: 600; letter-spacing: -.04em; }
+      .hero-subtitle { margin-top: 16px; }
+      .hero-cta { min-height: 44px; margin-top: 24px; padding-inline: 20px; }
+      .photo-grid { gap: 20px; margin-top: 32px; }
+      .polaroid { padding: 8px 8px 10px; border-color: #d9dfdf; border-radius: 2px; box-shadow: 0 2px 8px rgb(30 40 42 / 7%); transform: none !important; }
+      .polaroid:hover { transform: none !important; box-shadow: 0 3px 10px rgb(30 40 42 / 10%); }
+      .polaroid:disabled { cursor: default; opacity: 1; }
+      .photo-caption { padding: 10px 4px 2px; font: 400 .9rem/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .photo-placeholder { display: block; width: 100%; aspect-ratio: 4 / 3; background: #eceeed; }
+      .moodboard-frame { margin-top: 28px; padding: 8px; border-color: #d9dfdf; border-radius: 3px; box-shadow: none; }
+      .moodboard-frame:disabled { cursor: default; }
+      .moodboard-inner { min-height: 320px; border-color: #d5dcdc; background: #f1f3f2; }
+      .moodboard-inner img { min-height: 320px; }
+      .moodboard-placeholder { color: #788184; font-size: .9rem; }
+      .quiz-form { gap: 10px; margin-top: 28px; }
+      .fact-card { padding: 16px; border-color: #d9dfdf; border-radius: 4px; box-shadow: none; }
+      .fact-text { margin-bottom: 14px; font-size: 1rem; }
+      .choice { min-height: 38px; padding: 0 14px; border-color: #cbd4d4; border-radius: 4px; }
+      .choice:hover { border-color: #83988b; color: var(--cream); }
+      .note-input, .fallback-input { border-color: #d2d9d9; border-radius: 4px; }
+      .result-card { padding: 22px; border-color: #d9dfdf; border-radius: 4px; box-shadow: none; }
+      .result-status { min-width: 5.5rem; color: var(--muted); font-weight: 600; }
+      .copy-feedback { color: #426953; }
+      .letter-card { margin-top: 28px; padding: clamp(22px, 5vw, 40px); border-color: #d9dfdf; border-radius: 3px; box-shadow: none; }
+      .letter-copy { margin-bottom: 1em; font: 400 1rem/1.7 system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .letter-signoff { margin-top: 22px; font: 400 1rem system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .playlist-cover { width: min(78vw, 320px); margin-top: 28px; border: 1px dashed #cbd4d4; border-radius: 0; background: #e9eeee; box-shadow: none; color: var(--muted); font-size: .9rem; }
+      .playlist-cta { margin-top: 24px; }
+      .playlist-unavailable { margin-top: 12px; }
+      .lightbox { background: rgb(25 31 33 / 90%); }
+      .lightbox-image { border-radius: 2px; box-shadow: none; }
+      .lightbox-caption { font: 400 1rem system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .lightbox-control { width: 42px; height: 42px; border-radius: 4px; }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-wrap" aria-label="Main navigation">
+        <button class="brand" type="button" data-go="home">Kimi</button>
+        <div class="nav-links" id="desktop-nav"></div>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
+      </nav>
+      <div class="mobile-links" id="mobile-nav" data-open="false"></div>
+    </header>
+
+    <main>
+      <section class="view home-view" id="view-home" data-view="home">
+        <div class="hero-card">
+          <h1 class="hero-title" id="hero-title"></h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+          <button class="btn hero-cta" id="start-button" type="button" data-go="memories"></button>
+        </div>
+      </section>
+
+      <section class="view" id="view-memories" data-view="memories" hidden>
+        <div class="page-wrap">
+          <header class="page-heading">
+            <h1 class="page-title" id="gallery-title"></h1>
+            <p class="page-subtitle" id="gallery-subtitle"></p>
+          </header>
+          <div class="photo-grid" id="photo-grid"></div>
+          <div class="next-wrap"><button class="btn" type="button" data-go="moodboard">Next →</button></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-moodboard" data-view="moodboard" hidden>
+        <div class="page-wrap narrow">
+          <header class="page-heading">
+            <h1 class="page-title" id="moodboard-title"></h1>
+            <p class="page-subtitle" id="moodboard-subtitle"></p>
+          </header>
+          <button class="moodboard-frame" id="moodboard-button" type="button" aria-label="Enlarge moodboard">
+            <span class="moodboard-inner" id="moodboard-content"></span>
+          </button>
+          <div class="next-wrap"><button class="btn" type="button" data-go="quiz">Next →</button></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-quiz" data-view="quiz" hidden>
+        <div class="page-wrap narrow">
+          <header class="page-heading">
+            <h1 class="page-title" id="quiz-title"></h1>
+            <p class="page-subtitle" id="quiz-subtitle"></p>
+          </header>
+          <form class="quiz-form" id="quiz-form"></form>
+          <div class="result-card" id="quiz-results" aria-live="polite" hidden></div>
+          <div class="next-wrap"><button class="btn" type="button" data-go="letter">Next →</button></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-letter" data-view="letter" hidden>
+        <div class="page-wrap narrow">
+          <header class="page-heading">
+            <h1 class="page-title" id="letter-title"></h1>
+          </header>
+          <article class="letter-card">
+            <div id="letter-content"></div>
+            <p class="letter-signoff" id="letter-signoff"></p>
+          </article>
+          <div class="next-wrap"><button class="btn" type="button" data-go="playlist">Next →</button></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-playlist" data-view="playlist" hidden>
+        <div class="page-wrap narrow" style="text-align:center">
+          <header class="page-heading">
+            <h1 class="page-title" id="playlist-title"></h1>
+            <p class="page-subtitle" id="playlist-note"></p>
+          </header>
+          <div class="playlist-cover" role="img" id="playlist-cover" aria-label="Playlist cover placeholder">
+            <span id="playlist-cover-label"></span>
+          </div>
+          <div id="playlist-action"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+      <button class="lightbox-control lightbox-close" id="lightbox-close" type="button" aria-label="Close">×</button>
+      <button class="lightbox-control lightbox-prev" id="lightbox-prev" type="button" aria-label="Previous photo" hidden>‹</button>
+      <figure class="lightbox-figure">
+        <img class="lightbox-image" id="lightbox-image" alt="" />
+        <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+      </figure>
+      <button class="lightbox-control lightbox-next" id="lightbox-next" type="button" aria-label="Next photo" hidden>›</button>
+    </div>
+
+    <script>
+      // Edit these values to personalize the gift.
+      const HERO_TITLE = "Merry Christmas, Kimi!";
+      const HERO_SUBTITLE = "";
+      const START_BUTTON_TEXT = "Start →";
+      const GALLERY_TITLE = "Memories";
+      const GALLERY_SUBTITLE = "";
+      const PHOTOS = [
+        { src: "", caption: "[Photo Caption 1]", alt: "Photo 1" },
+        { src: "", caption: "[Photo Caption 2]", alt: "Photo 2" },
+        { src: "", caption: "[Photo Caption 3]", alt: "Photo 3" },
+        { src: "", caption: "[Photo Caption 4]", alt: "Photo 4" },
+        { src: "", caption: "[Photo Caption 5]", alt: "Photo 5" },
+        { src: "", caption: "[Photo Caption 6]", alt: "Photo 6" },
+        { src: "", caption: "[Photo Caption 7]", alt: "Photo 7" },
+        { src: "", caption: "[Photo Caption 8]", alt: "Photo 8" }
+      ];
+      const MOODBOARD_TITLE = "Moodboard";
+      const MOODBOARD_SUBTITLE = "";
+      const MOODBOARD_IMAGE = "";
+      const FUN_FACTS_TITLE = "[Quiz Title]";
+      const FUN_FACTS_SUBTITLE = "";
+      const FUN_FACTS = [
+        "[Fun Fact Statement 1]",
+        "[Fun Fact Statement 2]",
+        "[Fun Fact Statement 3]",
+        "[Fun Fact Statement 4]",
+        "[Fun Fact Statement 5]",
+        "[Fun Fact Statement 6]"
+      ];
+      const OPTIONAL_NOTE_PLACEHOLDER = "[Optional Note]";
+      const RESULT_MESSAGE = "{score} / {total} right";
+      const LETTER_TITLE = "Letter";
+      const LETTER_CONTENT = "[Write your letter here...]";
+      const LETTER_SIGN_OFF = "[Sign-off]";
+      const PLAYLIST_TITLE = "Playlist";
+      const PLAYLIST_NOTE = "";
+      const SPOTIFY_PLAYLIST_URL = "[PASTE_SPOTIFY_LINK_HERE]";
+      const PLAYLIST_BUTTON_TEXT = "Open Spotify";
+      const PLAYLIST_COVER_LABEL = "[Playlist Cover Placeholder]";
+      const NAV_ITEMS = [
+        ["home", "Home"], ["memories", "Memories"], ["moodboard", "Moodboard"],
+        ["quiz", "Quiz"], ["letter", "Letter"], ["playlist", "Playlist"]
+      ];
+
+      const byId = (id) => document.getElementById(id);
+      const setText = (id, value) => { byId(id).textContent = value; };
+      let lightboxIndex = 0;
+      let previousFocus = null;
+      let lightboxImages = PHOTOS;
+      let answers = FUN_FACTS.map(() => null);
+
+      function resolveAsset(path) {
+        return window.location.protocol === "file:" ? `public/${path}` : path;
+      }
+
+      function makeNavLink([view, label]) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "nav-link";
+        button.dataset.go = view;
+        button.textContent = label;
+        return button;
+      }
+
+      function navigate(view) {
+        if (!NAV_ITEMS.some(([key]) => key === view)) return;
+        document.querySelectorAll("[data-view]").forEach((section) => {
+          section.hidden = section.dataset.view !== view;
+        });
+        document.querySelectorAll(".nav-link").forEach((link) => {
+          if (link.dataset.go === view) link.setAttribute("aria-current", "page");
+          else link.removeAttribute("aria-current");
+        });
+        byId("mobile-nav").dataset.open = "false";
+        byId("menu-toggle").setAttribute("aria-expanded", "false");
+        byId("menu-toggle").setAttribute("aria-label", "Open menu");
+        byId("menu-toggle").textContent = "Menu";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        const heading = document.querySelector(`#view-${view} h1`);
+        if (heading) {
+          heading.setAttribute("tabindex", "-1");
+          heading.focus({ preventScroll: true });
+        }
+      }
+
+      function renderPhotos() {
+        const grid = byId("photo-grid");
+        PHOTOS.forEach((photo, index) => {
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "polaroid";
+          const caption = document.createElement("span");
+          caption.className = "photo-caption";
+          caption.textContent = photo.caption;
+          if (!photo.src) {
+            button.disabled = true;
+            button.setAttribute("aria-label", `Photo ${index + 1} placeholder`);
+            const placeholder = document.createElement("span");
+            placeholder.className = "photo-placeholder";
+            placeholder.setAttribute("aria-hidden", "true");
+            button.append(placeholder, caption);
+          } else {
+            button.setAttribute("aria-label", `Open photo: ${photo.caption}`);
+            const image = document.createElement("img");
+            image.src = resolveAsset(photo.src);
+            image.alt = photo.alt;
+            image.loading = "lazy";
+            image.onerror = () => {
+              if (image.getAttribute("src") !== `public/${photo.src}`) {
+                image.src = `public/${photo.src}`;
+                return;
+              }
+              image.alt = `${photo.alt} — add ${photo.src}`;
+            };
+            button.append(image, caption);
+            button.addEventListener("click", () => {
+              const images = PHOTOS.filter((item) => item.src).map((item) => ({
+                ...item,
+                src: resolveAsset(item.src)
+              }));
+              const selectedIndex = images.findIndex((item) => item.src === resolveAsset(photo.src));
+              openLightbox(images, selectedIndex);
+            });
+          }
+          grid.append(button);
+        });
+      }
+
+      function renderMoodboard() {
+        const content = byId("moodboard-content");
+        if (!MOODBOARD_IMAGE) {
+          const placeholder = document.createElement("span");
+          placeholder.className = "moodboard-placeholder";
+          placeholder.textContent = "[Moodboard image]";
+          content.append(placeholder);
+          byId("moodboard-button").disabled = true;
+          return;
+        }
+        const image = document.createElement("img");
+        image.src = resolveAsset(MOODBOARD_IMAGE);
+        image.alt = "[Moodboard Image Placeholder: images/moodboard.png]";
+        image.onerror = () => {
+          if (image.getAttribute("src") !== `public/${MOODBOARD_IMAGE}`) {
+            image.src = `public/${MOODBOARD_IMAGE}`;
+            return;
+          }
+          image.remove();
+          const note = document.createElement("span");
+          note.className = "placeholder-note";
+          note.textContent = "[Moodboard Image Placeholder: images/moodboard.png]";
+          content.append(note);
+          byId("moodboard-button").disabled = true;
+          byId("moodboard-button").style.cursor = "default";
+        };
+        content.append(image);
+        byId("moodboard-button").addEventListener("click", () => {
+          if (image.isConnected && image.complete && image.naturalWidth > 0) {
+            openLightbox([{ src: image.src, alt: image.alt, caption: "" }], 0);
+          }
+        });
+      }
+
+      function renderQuiz() {
+        const form = byId("quiz-form");
+        FUN_FACTS.forEach((fact, index) => {
+          const card = document.createElement("fieldset");
+          card.className = "fact-card";
+          const legend = document.createElement("legend");
+          legend.className = "fact-text";
+          legend.textContent = fact;
+          const options = document.createElement("div");
+          options.className = "fact-options";
+          ["right", "wrong"].forEach((answer) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "choice";
+            button.dataset.answer = answer;
+            button.setAttribute("aria-pressed", "false");
+            button.textContent = answer === "right" ? "Right" : "Wrong";
+            button.addEventListener("click", () => {
+              answers[index] = answers[index] === answer ? null : answer;
+              options.querySelectorAll("button").forEach((choice) => {
+                choice.setAttribute("aria-pressed", String(answers[index] === choice.dataset.answer));
+              });
+            });
+            options.append(button);
+          });
+          card.append(legend, options);
+          form.append(card);
+        });
+        const noteWrap = document.createElement("div");
+        const label = document.createElement("label");
+        label.className = "note-label";
+        label.htmlFor = "quiz-note";
+        label.textContent = "Note (optional)";
+        const note = document.createElement("textarea");
+        note.id = "quiz-note";
+        note.className = "note-input";
+        note.rows = 3;
+        note.placeholder = OPTIONAL_NOTE_PLACEHOLDER;
+        noteWrap.append(label, note);
+        const submitWrap = document.createElement("div");
+        submitWrap.className = "submit-wrap";
+        const submit = document.createElement("button");
+        submit.type = "submit";
+        submit.className = "btn";
+        submit.textContent = "Submit";
+        submitWrap.append(submit);
+        form.append(noteWrap, submitWrap);
+      }
+
+      function showResults() {
+        const score = answers.filter((answer) => answer === "right").length;
+        const results = byId("quiz-results");
+        results.replaceChildren();
+        const heading = document.createElement("h2");
+        heading.className = "result-score";
+        heading.textContent = `${score} / ${FUN_FACTS.length} Right`;
+        const message = document.createElement("p");
+        message.className = "result-message";
+        message.textContent = RESULT_MESSAGE.replaceAll("{score}", score).replaceAll("{total}", FUN_FACTS.length);
+        const list = document.createElement("ul");
+        list.className = "result-list";
+        FUN_FACTS.forEach((fact, index) => {
+          const item = document.createElement("li");
+          const marker = document.createElement("span");
+          marker.className = "result-status";
+          marker.textContent = answers[index] === "right" ? "Right" : answers[index] === "wrong" ? "Wrong" : "—";
+          const text = document.createElement("span");
+          text.textContent = fact;
+          item.append(marker, text);
+          list.append(item);
+        });
+        const copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "btn";
+        copy.style.background = "var(--sage)";
+        copy.textContent = "Copy results";
+        const feedback = document.createElement("p");
+        feedback.className = "copy-feedback";
+        feedback.setAttribute("aria-live", "polite");
+        copy.addEventListener("click", async () => {
+          const note = byId("quiz-note").value.trim();
+          const summary = [
+            `${score} / ${FUN_FACTS.length} Right`,
+            ...FUN_FACTS.map((fact, index) => `${answers[index] === "right" ? "Right" : answers[index] === "wrong" ? "Wrong" : "Unanswered"}: ${fact}`),
+            ...(note ? ["", `Note: ${note}`] : [])
+          ].join("\n");
+          try {
+            await navigator.clipboard.writeText(summary);
+            feedback.textContent = "Copied";
+          } catch {
+            const fallback = document.createElement("textarea");
+            fallback.className = "fallback-input";
+            fallback.readOnly = true;
+            fallback.rows = 7;
+            fallback.value = summary;
+            fallback.setAttribute("aria-label", "Copy your results manually");
+            results.append(fallback);
+            fallback.focus();
+            fallback.select();
+            feedback.textContent = "Clipboard unavailable — select and copy the results above.";
+          }
+        });
+        results.append(heading, message, list, copy, feedback);
+        results.hidden = false;
+        results.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function openLightbox(images = PHOTOS, index = 0) {
+        previousFocus = document.activeElement;
+        lightboxImages = images;
+        lightboxIndex = index;
+        updateLightbox();
+        byId("lightbox").hidden = false;
+        document.body.style.overflow = "hidden";
+        byId("lightbox-close").focus();
+      }
+
+      function updateLightbox() {
+        const image = lightboxImages[lightboxIndex];
+        if (!image) return;
+        byId("lightbox-image").src = image.src;
+        byId("lightbox-image").alt = image.alt || "";
+        byId("lightbox-caption").textContent = image.caption || "";
+        const multi = lightboxImages.length > 1;
+        byId("lightbox-prev").hidden = !multi;
+        byId("lightbox-next").hidden = !multi;
+        byId("lightbox").setAttribute("aria-label", image.caption || image.alt || "Image viewer");
+      }
+
+      function closeLightbox() {
+        byId("lightbox").hidden = true;
+        document.body.style.overflow = "";
+        if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+      }
+
+      NAV_ITEMS.forEach((item) => {
+        byId("desktop-nav").append(makeNavLink(item));
+        byId("mobile-nav").append(makeNavLink(item));
+      });
+      document.addEventListener("click", (event) => {
+        const target = event.target.closest("[data-go]");
+        if (target) navigate(target.dataset.go);
+      });
+      byId("menu-toggle").addEventListener("click", () => {
+        const open = byId("mobile-nav").dataset.open !== "true";
+        byId("mobile-nav").dataset.open = String(open);
+        byId("menu-toggle").setAttribute("aria-expanded", String(open));
+        byId("menu-toggle").setAttribute("aria-label", open ? "Close menu" : "Open menu");
+        byId("menu-toggle").textContent = open ? "Close" : "Menu";
+      });
+      byId("quiz-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        showResults();
+      });
+      byId("lightbox-close").addEventListener("click", closeLightbox);
+      byId("lightbox").addEventListener("click", (event) => {
+        if (event.target === byId("lightbox")) closeLightbox();
+      });
+      byId("lightbox-prev").addEventListener("click", () => {
+        lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+        updateLightbox();
+      });
+      byId("lightbox-next").addEventListener("click", () => {
+        lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+        updateLightbox();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (byId("lightbox").hidden) return;
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowLeft" && lightboxImages.length > 1) {
+          lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+          updateLightbox();
+        }
+        if (event.key === "ArrowRight" && lightboxImages.length > 1) {
+          lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+          updateLightbox();
+        }
+      });
+
+      setText("hero-title", HERO_TITLE);
+      setText("hero-subtitle", HERO_SUBTITLE);
+      setText("start-button", START_BUTTON_TEXT);
+      setText("gallery-title", GALLERY_TITLE);
+      setText("gallery-subtitle", GALLERY_SUBTITLE);
+      setText("moodboard-title", MOODBOARD_TITLE);
+      setText("moodboard-subtitle", MOODBOARD_SUBTITLE);
+      setText("quiz-title", FUN_FACTS_TITLE);
+      setText("quiz-subtitle", FUN_FACTS_SUBTITLE);
+      setText("letter-title", LETTER_TITLE);
+      setText("letter-signoff", LETTER_SIGN_OFF);
+      setText("playlist-title", PLAYLIST_TITLE);
+      setText("playlist-note", PLAYLIST_NOTE);
+      setText("playlist-cover-label", PLAYLIST_COVER_LABEL);
+      byId("letter-content").replaceChildren(...LETTER_CONTENT.split(/\n{2,}/).map((text) => {
+        const paragraph = document.createElement("p");
+        paragraph.className = "letter-copy";
+        paragraph.textContent = text;
+        return paragraph;
+      }));
+      byId("playlist-cover").setAttribute("aria-label", PLAYLIST_COVER_LABEL);
+      const playlistAction = byId("playlist-action");
+      if (/^https:\/\/open\.spotify\.com\//.test(SPOTIFY_PLAYLIST_URL)) {
+        const link = document.createElement("a");
+        link.className = "btn playlist-cta";
+        link.href = SPOTIFY_PLAYLIST_URL;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.57 14.24a.75.75 0 0 1-1.03.24c-2.81-1.72-6.36-2.11-10.54-1.16a.75.75 0 0 1-.34-1.46c4.57-1.05 8.53-.6 11.67 1.33.35.21.46.66.24 1.05zm1.4-3.11a.94.94 0 0 1-1.29.31c-3.22-1.97-8.13-2.54-11.95-1.4a.94.94 0 0 1-.55-1.8c4.37-1.32 9.82-.64 13.52 1.62.45.28.58.86.27 1.27zm.13-3.19C14.4 7.75 8.05 7.3 3.56 8.64a1.13 1.13 0 0 1-.65-2.16C8.1 4.95 15.2 5.48 19.4 8a1.13 1.13 0 0 1-1.3 1.94z"/></svg>';
+        link.append(document.createTextNode(PLAYLIST_BUTTON_TEXT));
+        playlistAction.append(link);
+      } else {
+        const message = document.createElement("p");
+        message.className = "playlist-unavailable";
+        message.textContent = "Add Spotify link in script.";
+        playlistAction.append(message);
+      }
+      renderPhotos();
+      renderMoodboard();
+      renderQuiz();
+
+      navigate("home");
+    </script>
+  </body>
+</html>
